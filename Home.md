@@ -7,10 +7,10 @@ CheckerboardR is a browser-based R Shiny application for analysing two-agent che
 
 ## Start here
 
-1. Read [Preparing and loading data](Data-input-and-preprocessing.md).
-2. Choose a method using [Algorithms and scientific references](Algorithms-and-references.md).
-3. Configure the display using [Plots and visualization settings](Plots-and-settings.md).
-4. For programmatic analysis, follow [MCP setup and LLM workflow](MCP-setup-and-LLM-workflow.md).
+1. Read [Preparing and loading data](Data-input-and-preprocessing).
+2. Choose a method using [Algorithms and scientific references](Algorithms-and-references).
+3. Configure the display using [Plots and visualization settings](Plots-and-settings).
+4. For programmatic analysis, follow [MCP setup and LLM workflow](MCP-setup-and-LLM-workflow).
 
 ## What CheckerboardR reports
 
