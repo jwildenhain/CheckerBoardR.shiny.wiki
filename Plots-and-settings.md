@@ -28,6 +28,14 @@ The camera controls appear for both 3D engines:
 
 Record these values when reproducing a figure.
 
+### Loading and responsiveness
+
+A spinner and **Loading interactive 3D plot…** message appear while the first surface loads or the surface is recalculated. The first view can take several seconds because the app must calculate the results, download the Plotly browser library and initialize WebGL. After 15 seconds, the message explains that loading is still in progress and suggests switching to the **2D Heatmap** while waiting. If the connection is lost, reload the page when prompted.
+
+Rotation, elevation and zoom update the existing Plotly camera without rebuilding the surface or WebGL canvas. Changing the data, model, publication theme or axis flips still refreshes the surface.
+
+The loading and camera changes were checked locally and on TyersChem2 using automated browser tests, including a deliberately held library download, loading completion, camera reuse and a theme refresh. Mobile and cross-browser appearance have not been manually reviewed. The test command and deployment requirements are documented in the repository's [installation guide](https://github.com/jwildenhain/CheckerBoardR.shiny/blob/master/INSTALL.md).
+
 ## Single-agent 4PL curves
 
 ![CheckerboardR single-agent fitted curves and settings](images/plot-1d-curves.png)
