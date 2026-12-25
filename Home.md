@@ -13,11 +13,15 @@ Wildenhain J et al. [Systematic chemical-genetic and chemical-chemical interacti
 
 Select **Copy citation** on the About tab or below the methods paragraph. If you use a published checkerboard, also cite the source study linked from its catalogue entry.
 
+## Version 2.2.0 · Compare models and build reports
+
+[Try the illustrated walkthrough](Comparison-and-reports). Compare three models at each dose pair, export a shared-scale SVG or PDF and save a self-contained HTML report. Explore the 3D surfaces and single-agent effects offline or create the same report with [MCP](MCP-setup-and-LLM-workflow).
+
 ## December 25, 2026 · Calculation update
 
 **Recalculate earlier Loewe and Consensus results before reporting them.** The [correction notice and FAQ](News-and-FAQ) explain which figures to regenerate, how to read `Loewe_limited` and why the old solver could report synergy for an additive pair.
 
-[Browse 396 published checkerboards](https://checkerboardr.chemgrid.org/catalogue/index.html) or [open an editable example](https://checkerboardr.chemgrid.org/?example=oneil-mk-1775-niraparib-ocubm-block-1). Edits affect your session copy.
+[Browse 422 published checkerboards](https://checkerboardr.chemgrid.org/catalogue/index.html) or [open an editable example](https://checkerboardr.chemgrid.org/?example=oneil-mk-1775-niraparib-ocubm-block-1). Edits affect your session copy.
 
 ## Start here
 

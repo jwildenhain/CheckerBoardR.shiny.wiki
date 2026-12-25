@@ -8,9 +8,31 @@ Wildenhain J et al. [Systematic chemical-genetic and chemical-chemical interacti
 
 Select **Copy citation** on the About tab or below the methods paragraph. If you use a published checkerboard, also cite the source study linked from its catalogue entry.
 
+## December 25, 2026 · Version 2.2.0
+
+- **Compare models** highlights conflicting Bliss, Loewe and HSA scores. [Follow the worked example](Comparison-and-reports) to export multi-panel SVG/PDF figures.
+- Shiny and both MCP tools create offline HTML reports with two 3D viewpoints, single-agent measurements and fits, per-dose tables, model references, FICI, original inputs and replay settings.
+- The catalogue includes 26 additional ChemGRID growth grids. The 175 Cokol matrices now align with the named axes in Supplementary Figure 1. Download fresh copies for dose-specific comparisons.
+
+### How do I view the new plots?
+
+Select **Compare models** and enable **Preview 3D surfaces and single-agent effects**. The HTML report includes these plots even if the preview is closed. The signed interaction surfaces show percentage points. The response surfaces show percent inhibition. Choose **Opposite corner** to reveal wells obscured from the front.
+
+### Why does a single-agent curve miss a measured point?
+
+A fitted curve summarizes a series. Inspect the circles and the table of measured and predicted inhibition. For a sensitivity check, turn off 4PL fitting in **Data visualization**, then compare the results. Monotonic interpolation can also differ from measurements when the responses reverse direction.
+
+### What can I share or reproduce?
+
+An offline report contains the individual input measurements, session edits, settings and results. Review unpublished data before sharing. [Replay the report](Comparison-and-reports#save-and-replay) with the recorded R version to verify the CSV and regenerate the figure.
+
+### Why is Compare models unavailable for some examples?
+
+The [ChemGRID archive](Data-input-and-preprocessing#published-examples) contains growth grids without fully verified dose assignments. You can inspect and edit growth, but plate coordinates cannot substitute for drug concentrations.
+
 ## December 25, 2026 · Scientific corrections
 
-**Recalculate earlier Loewe and Consensus results before reporting them.** Start with the original measurements and the same preprocessing and fitting settings. Save the new CSV alongside the original export. For reproducibility, record the [correction commit 779fcf8](https://github.com/jwildenhain/CheckerBoardR.shiny/commit/779fcf8e6e9e2c53a8d278e4b8e1b7d4c1abdbe9) or the later revision you used. The version badge still reads v2.1.5.
+**Recalculate earlier Loewe and Consensus results before reporting them.** Start with the original measurements and the same preprocessing and fitting settings. Save the new CSV alongside the original export. For reproducibility, record the [correction commit 779fcf8](https://github.com/jwildenhain/CheckerBoardR.shiny/commit/779fcf8e6e9e2c53a8d278e4b8e1b7d4c1abdbe9) or the later revision you used. The correction first shipped under the v2.1.5 badge and is included in 2.2.0.
 
 ### How much could the Loewe correction change a result?
 
@@ -47,7 +69,7 @@ The [isobologram](Plots-and-settings#endpoint-isobologram) requires two measured
 
 ## December 1, 2026 · Published checkerboards
 
-The [searchable catalogue](https://checkerboardr.chemgrid.org/catalogue/index.html) contains 396 measured grids from five studies. Each record links its paper, source matrix and editable visualization.
+The [searchable catalogue](https://checkerboardr.chemgrid.org/catalogue/index.html) contains 422 entries, including 396 grids with confirmed dose maps. Each record links its paper, source matrix and editable visualization.
 
 ### Can I change a published example?
 
@@ -55,6 +77,6 @@ The [searchable catalogue](https://checkerboardr.chemgrid.org/catalogue/index.ht
 
 ### Why is the catalogue Bliss mean different from the app mean?
 
-The catalogue averages wells containing both drugs and reports percentage points. The app reports the whole-grid mean in fractional units, including the zero-dose axes. To reproduce the catalogue value, export the unedited matrix with baseline correction set to **None**, exclude both single-agent axes, average `Bliss_score` and multiply by 100. The original authors may have used a different interaction model.
+The catalogue averages wells containing both drugs and reports percentage points. **Compare models** follows the same convention. **Data visualization** reports the whole-grid mean in fractional units, including the zero-dose axes. To reproduce the catalogue value, export the unedited matrix with baseline correction set to **None**, exclude both single-agent axes, average `Bliss_score` and multiply by 100. The original authors may have used a different interaction model.
 
 [Data import](Data-input-and-preprocessing) · [Plots and settings](Plots-and-settings) · [MCP examples](MCP-setup-and-LLM-workflow)

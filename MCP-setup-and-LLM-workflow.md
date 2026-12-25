@@ -1,6 +1,6 @@
 # MCP setup and LLM workflow
 
-The local Python server `checkerboardr_mcp_server.py` exposes two tools. Both run the R calculation engine, save a PNG locally and return summary statistics, including minimum FICI and the number of wells limited by a Loewe response boundary.
+The local Python server `checkerboardr_mcp_server.py` exposes two tools. Both run the R calculation engine, write local PNG, SVG, PDF or HTML files and return summary statistics, including minimum FICI and the number of wells limited by a Loewe response boundary.
 
 | Starting material | Tool | Required arguments |
 |---|---|---|
@@ -13,9 +13,9 @@ Use absolute paths on the machine running the server. The server processes the m
 
 - Python 3
 - R and `Rscript`
-- The R packages used by CheckerboardR
+- The [R packages used by CheckerBoardR](https://github.com/jwildenhain/CheckerBoardR.shiny/blob/master/INSTALL.md), including svglite and htmltools
 - A local clone of the repository
-- An MCP-capable LLM client with permission to read the data file and write the requested PNG path
+- An MCP-capable LLM client with permission to read the data file and write the requested output path
 
 ## MCP client configuration
 
@@ -43,11 +43,33 @@ For a file, pass settings directly in `arguments`. For JSON, put them in the pay
 | Field | Values |
 |---|---|
 | `synergy_model` | `Data`, `HSA`, `Bliss`, `Loewe`, `ZIP`, `Consensus` |
-| `plot_engine` | `2d_ggplot`, `1d_curves`, `2d_isobologram`, `3d_base` |
+| `plot_engine` | `2d_ggplot`, `1d_curves`, `2d_isobologram`, `3d_base`, `comparison` |
 | `theme_preset` | `Nature`, `Science`, `The Economist`, `Financial Times` |
 | `orientation` | `synergism`, `antagonism` |
 
 Use `3d_base` for a 3D PNG and the web app for interactive Plotly. For the CSV and JSON tools, `fici_endpoint` is a fraction in (0, 1]. For example, `0.9` corresponds to 90% in Shiny.
+
+## Export a comparison or report
+
+Both stdio tools accept a top-level `figure` object. Supply an absolute `.html` output path for the [offline report](Comparison-and-reports), `.svg` or `.pdf` for multi-panel heatmaps, or `.png` for a plot. Supplying `figure` or selecting the comparison engine enables a multi-panel PNG.
+
+Example arguments for `calculate_synergy_from_csv` follow.
+
+```json
+{
+  "input_path": "/absolute/path/antagonism.csv",
+  "output_path": "/absolute/path/analysis.html",
+  "figure": {
+    "models": ["Bliss", "Loewe", "HSA", "ZIP"],
+    "columns": 2, "panel_size": 4, "palette": "blue-red",
+    "numbers": true, "highlight": true, "tolerance_pp": 1
+  }
+}
+```
+
+For `calculate_synergy_mcp`, supply `figure` alongside `data_format`, `data_content` and `output_path`. The structured response includes `comparison.summary_pp` and, for comparison exports, `comparison.wells_pp`. The viability control defaults to the zero-dose intersection. Set one-based `control_row` and `control_col` in CSV arguments or JSON settings if needed. Use `inhibition_percent` to declare percentages explicitly.
+
+The Python bridge passes validated JSON to a fixed R script on standard input. Run the server with a trusted client and only the file access needed for your analysis. The Shiny URL serves the browser app. Register the Python stdio server with your MCP client.
 
 ## Run a CSV from an LLM console
 
@@ -126,9 +148,10 @@ From the repository root:
 ```bash
 python3 tests/mcp_integration_test.py
 python3 tests/mcp_units_test.py
+python3 tests/mcp_comparison_test.py
 ```
 
-The tests cover both tools, PNG output, FICI reporting, validation, scientific notation and dose units in all 396 catalogue matrices.
+The tests cover both tools, PNG, SVG, PDF and report exports, FICI, report replay, validation, unit handling in 396 dose-mapped matrices and rejection of 26 unmapped grids.
 
 ## Troubleshooting
 
@@ -137,6 +160,6 @@ The tests cover both tools, PNG output, FICI reporting, validation, scientific n
 - **Unsupported setting:** use the exact case-sensitive values in the table above.
 - **Matrix dimensions error:** the row count must equal `concentrations_b`; every row length must equal `concentrations_a`.
 - **No FICI:** both single agents must reach the configured endpoint within the tested range.
-- **Output path error:** use an absolute path ending in `.png` and ensure its parent is writable.
+- **Output path error:** use an absolute path ending in `.png`, `.svg`, `.pdf` or `.html` and ensure its parent is writable.
 - **CSV values appear transposed:** columns are Agent A and rows are Agent B; check the header and first column before running the file tool.
 

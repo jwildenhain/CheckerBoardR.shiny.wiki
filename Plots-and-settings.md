@@ -2,6 +2,10 @@
 
 The screenshots show an illustrative Bliss matrix. Older screenshots label the inversion control **Flip Z**. The current label is **Invert 3D height or reverse heatmap colours**. Read the signed values against the legend for your chosen orientation.
 
+## Compare models
+
+The [illustrated comparison guide](Comparison-and-reports) covers multi-panel SVG/PDF export, the neutral range, two viewpoints for offline 3D surfaces, single-agent dose tables and report replay. These controls are in **Compare models**. The single-plot engines below are in **Data visualization**.
+
 ## 2D contoured heatmap
 
 ![CheckerboardR 2D Bliss heatmap and settings](images/plot-2d-heatmap.png)

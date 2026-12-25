@@ -28,6 +28,8 @@ The example uses normalized inhibition fractions. For manual inhibition imports,
 
 Choose **Open in CheckerBoardR** on a [catalogue record](https://checkerboardr.chemgrid.org/catalogue/index.html). **Edit measurements** opens the session copy. Apply edits before downloading the current CSV. **Restore published values** discards session edits.
 
+The catalogue contains 396 dose-mapped grids and [26 ChemGRID growth grids](https://checkerboardr.chemgrid.org/catalogue/index.html?term=chemgrid&sort=surface&dir=desc). Growth grids preserve original well order. They support edits, CSV, heatmaps and measured 3D surfaces. Interaction scores and comparison reports require a verified dose map. A surface smoothness score describes local changes in growth and cannot establish pipetting accuracy or drug interaction strength.
+
 ### Sample data
 
 The bundled examples cover antifungal, anticancer, antagonistic, JSON, XML and Excel-style checkerboards. Click the displayed filename to download the exact source fixture.
