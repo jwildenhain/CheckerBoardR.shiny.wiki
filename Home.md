@@ -5,6 +5,20 @@ CheckerboardR is a browser-based R Shiny application for analysing two-agent che
 **Live application:** <https://checkerboardr.chemgrid.org/>  
 **Source:** <https://github.com/jwildenhain/CheckerBoardR.shiny>
 
+## Citing CheckerBoardR
+
+**If you use CheckerBoardR in your research, please cite the ChemGRID paper.**
+
+Wildenhain J et al. [Systematic chemical-genetic and chemical-chemical interaction datasets for prediction of compound synergism](https://doi.org/10.1038/sdata.2016.95). *Scientific Data* **3**, 160095 (2016).
+
+Select **Copy citation** on the About tab or below the methods paragraph. If you use a published checkerboard, also cite the source study linked from its catalogue entry.
+
+## December 25, 2026 · Calculation update
+
+**Recalculate earlier Loewe and Consensus results before reporting them.** The [correction notice and FAQ](News-and-FAQ) explain which figures to regenerate, how to read `Loewe_limited` and why the old solver could report synergy for an additive pair.
+
+[Browse 396 published checkerboards](https://checkerboardr.chemgrid.org/catalogue/index.html) or [open an editable example](https://checkerboardr.chemgrid.org/?example=oneil-mk-1775-niraparib-ocubm-block-1). Edits affect your session copy.
+
 ## Start here
 
 1. Read [Preparing and loading data](Data-input-and-preprocessing).

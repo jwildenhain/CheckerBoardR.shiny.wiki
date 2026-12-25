@@ -1,18 +1,28 @@
 # Plots and visualization settings
 
-All screenshots below show the same illustrative synergistic matrix with Bliss scoring. Red values represent positive synergy in the selected *Synergism* orientation. Screenshots are cropped to one graph and the controls that determine it.
+The screenshots show an illustrative Bliss matrix. Older screenshots label the inversion control **Flip Z**. The current label is **Invert 3D height or reverse heatmap colours**. Read the signed values against the legend for your chosen orientation.
 
 ## 2D contoured heatmap
 
 ![CheckerboardR 2D Bliss heatmap and settings](images/plot-2d-heatmap.png)
 
-The 2D heatmap is the best general-purpose view. Each tile is one dose pair; its colour and text label show the selected matrix value. It is suitable for locating local synergy or antagonism, checking boundaries and exporting a figure for a report.
+Each tile is one dose pair. Its colour and text label show the selected matrix value. It is suitable for locating local synergy or antagonism, checking boundaries and exporting a figure for a report.
 
-- **Synergy score:** observed inhibition minus the model-specific non-interaction reference.
+- **Synergy score** uses observed inhibition minus the model reference for HSA, Bliss, Loewe and Consensus. ZIP uses the fitted combination response minus its reference.
 - **Reference effect:** the inhibition predicted under the selected no-interaction model.
 - **Observed inhibition:** the normalized or baseline-adjusted experimental response.
 - **Replicate uncertainty labels:** none, mean ± SEM or bootstrap 95% CI.
-- Use **Synergism** when positive deviations should be emphasized in red; use **Antagonism** when negative deviations should be emphasized in blue.
+- Changing the orientation reverses the score palette. In the default Nature theme with Synergism selected and inversion off, red indicates a positive score and blue a negative score.
+
+For matched replicates the heatmap looks up uncertainty by both dose labels. The SEM or 95% interval follows the well when you flip either axis, including on rectangular grids. To check a label, match both concentrations in the matrix CSV and compare the corresponding `_sem`, `_ci_lower` and `_ci_upper` columns.
+
+## Endpoint isobologram
+
+Choose **2D Isobologram (MIC / Endpoint Contour)**. The red contour marks the selected inhibition endpoint where the measured grid spans it. A dotted 50% contour can appear as a secondary reference. The diamond marks a minimum-FICI well when available.
+
+The dashed additivity line joins the two lowest tested single-agent doses reaching the selected endpoint. The shaded triangle lies below that line. A well in this triangle must still reach the endpoint to enter the FICI calculation. If either agent fails to reach the endpoint, the plot omits both the line and the shading. An EC50 cannot stand in for a missing 90% endpoint.
+
+Try [MK-1775 × Niraparib](https://checkerboardr.chemgrid.org/?example=oneil-mk-1775-niraparib-ocubm-block-1) at the default 90% endpoint to see the contour without the line.
 
 ## Interactive 3D Plotly surface
 
@@ -63,7 +73,7 @@ The barometer appears below the summary table. Select an Agent A concentration a
 delta = observed inhibition - reference inhibition
 ```
 
-A positive delta indicates more inhibition than predicted by that model; a negative delta indicates less. The accompanying table provides full-precision reference, observed and delta values. This is the clearest way to explain why two models disagree at a particular dose pair.
+A positive delta indicates more inhibition than predicted by that model; a negative delta indicates less. The accompanying table shows reference, observed and delta values to six decimal places. This is the clearest way to explain why two models disagree at a particular dose pair.
 
 ## Settings shared by the plots
 
@@ -75,7 +85,7 @@ Choose Bliss, HSA, Loewe, ZIP, conservative consensus or raw input data. See [Al
 
 | Choice | Displayed quantity |
 |---|---|
-| Synergy score | `observed - reference`; positive means excess inhibition |
+| Synergy score | Observed minus reference, or fitted minus reference for ZIP |
 | Reference effect | Expected inhibition if the selected null model holds |
 | Observed inhibition | Experimental inhibition after normalization and optional baseline correction |
 
@@ -89,7 +99,7 @@ When enabled, four-parameter logistic curves provide continuous single-agent pre
 
 - **Flip X:** reverses the Agent A display order.
 - **Flip Y:** reverses the Agent B display order.
-- **Flip Z:** inverts plotted heights/signs for an alternative perspective.
+- **Invert 3D height or reverse heatmap colours** reverses the height axis in 3D and the colour scale in 2D. A score of −0.038 keeps its minus sign in either view.
 
 These are display transformations. They do not alter the uploaded measurements or exported underlying matrices.
 
@@ -101,6 +111,12 @@ These are display transformations. They do not alter the uploaded measurements o
 | Science | High-contrast white/Helvetica |
 | The Economist | Light blue/Trebuchet MS |
 | Financial Times | Warm salmon/Georgia |
+
+### Copying methods and exporting results
+
+**Copy Methods Text** describes the matrix selected under **Matrix to visualize**. For example, **Bliss Reference Effect** summarizes the expected response. Select **Synergy score** to summarize the interaction instead. The mean includes the single-agent axes and uses fractional units. See the [catalogue comparison](News-and-FAQ) for the percentage-point convention.
+
+Use **Export Score & Reference Matrices** for per-well results. Inspect `Loewe_limited` before interpreting Loewe or Consensus. For ZIP, the score uses the fitted combination response minus its reference.
 
 ### Labels and export size
 

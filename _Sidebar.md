@@ -1,6 +1,9 @@
 ## CheckerboardR wiki
 
 - [Home](Home)
+- [Citing CheckerBoardR](Home#citing-checkerboardr)
+- [News and FAQ](News-and-FAQ)
+- [Published checkerboards](https://checkerboardr.chemgrid.org/catalogue/index.html)
 - [Data input and preprocessing](Data-input-and-preprocessing)
 - [Plots and settings](Plots-and-settings)
 - [Algorithms and references](Algorithms-and-references)

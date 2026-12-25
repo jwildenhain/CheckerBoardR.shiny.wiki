@@ -1,8 +1,14 @@
 # Algorithms and scientific references
 
+## ChemGRID reference
+
+**If you use CheckerBoardR in your research, please cite the ChemGRID paper.**
+
+Wildenhain J et al. [Systematic chemical-genetic and chemical-chemical interaction datasets for prediction of compound synergism](https://doi.org/10.1038/sdata.2016.95). *Scientific Data* **3**, 160095 (2016).
+
 ## Common scoring convention
 
-CheckerboardR represents response as fractional inhibition. For each dose pair it calculates a model-specific expected response and then:
+CheckerboardR represents response as fractional inhibition. For wells containing both agents, HSA, Bliss, Loewe and Consensus use the following convention. ZIP uses the fitted combination response in place of the observed value. Interaction scores on the single-agent axes are set to zero.
 
 ```text
 synergy score = observed inhibition - expected inhibition
@@ -33,6 +39,16 @@ Primary reference: Bliss CI. *The toxicity of poisons applied jointly.* Annals o
 ## Loewe additivity
 
 Loewe uses dose additivity: a non-interacting combination behaves like a drug combined with itself. CheckerboardR numerically finds the effect satisfying the additivity isobole and reports observed minus expected inhibition. Loewe is most interpretable when the agents have comparable dose-response behaviour and each can produce the effect being evaluated.
+
+At each positive dose pair `a, b`, the solver searches for an inhibition level `y` satisfying
+
+```text
+a / D_A(y) + b / D_B(y) = 1
+```
+
+Here `D_A(y)` and `D_B(y)` are the doses that would produce effect `y` for each agent alone. The solver uses inverse 4PL curves where available and monotone interpolation otherwise. It bisects the fractional inhibition interval from −0.2 to 1. The 4PL inverse tends to zero at the lower asymptote and infinity at the upper asymptote.
+
+If the absolute difference between the dose-fraction sum and 1 exceeds `1e-6` at the returned estimate, the CSV marks `Loewe_limited` as `TRUE`. This can occur at an interpolated plateau or the inhibition ceiling. A flag on a replicate summary means at least one replicate was limited. Review the individual curves before interpreting these estimates. See the [worked additive example](News-and-FAQ).
 
 Primary reference: Loewe S, Muischnek H. *Über Kombinationswirkungen. I. Mitteilung: Hilfsmittel der Fragestellung.* Naunyn-Schmiedebergs Archiv für Experimentelle Pathologie und Pharmakologie. 1926;114:313–326. [doi:10.1007/BF01952257](https://doi.org/10.1007/BF01952257).
 

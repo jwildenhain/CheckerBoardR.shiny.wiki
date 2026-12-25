@@ -1,12 +1,13 @@
 # MCP setup and LLM workflow
 
-CheckerboardR includes a local stdio MCP server, `checkerboardr_mcp_server.py`. It exposes one tool:
+The local Python server `checkerboardr_mcp_server.py` exposes two tools. Both run the R calculation engine, save a PNG locally and return summary statistics, including minimum FICI and the number of wells limited by a Loewe response boundary.
 
-```text
-calculate_synergy_mcp
-```
+| Starting material | Tool | Required arguments |
+|---|---|---|
+| CSV, TSV or TAB file | `calculate_synergy_from_csv` | `input_path`, `output_path` |
+| Structured JSON or XML | `calculate_synergy_mcp` | `data_format`, `data_content`, `output_path` |
 
-The tool accepts a structured JSON or XML checkerboard payload, runs the R calculation backend, writes a PNG and returns summary statistics including minimum FICI. It does not upload assay data to the public CheckerboardR website.
+Use absolute paths on the machine running the server. The server processes the matrix locally.
 
 ## Requirements
 
@@ -33,60 +34,51 @@ Use the absolute path to your clone. A generic MCP configuration is:
 }
 ```
 
-Restart the LLM client after changing its MCP configuration. The client should discover `calculate_synergy_mcp` from the `checkerboardr` server.
+Restart the LLM client after changing its MCP configuration. Confirm that both tools appear under `checkerboardr`.
 
 ## Supported tool settings
 
-The payload's `settings` object controls the result:
+For a file, pass settings directly in `arguments`. For JSON, put them in the payload’s `settings` object.
 
 | Field | Values |
 |---|---|
 | `synergy_model` | `Data`, `HSA`, `Bliss`, `Loewe`, `ZIP`, `Consensus` |
-| `plot_engine` | `2d_ggplot`, `1d_curves`, `3d_base` |
+| `plot_engine` | `2d_ggplot`, `1d_curves`, `2d_isobologram`, `3d_base` |
 | `theme_preset` | `Nature`, `Science`, `The Economist`, `Financial Times` |
 | `orientation` | `synergism`, `antagonism` |
 
-The MCP renderer intentionally omits interactive Plotly because a stdio tool must write a static image. Ask for `3d_base` when you need a 3D PNG.
+Use `3d_base` for a 3D PNG and the web app for interactive Plotly. For the CSV and JSON tools, `fici_endpoint` is a fraction in (0, 1]. For example, `0.9` corresponds to 90% in Shiny.
 
 ## Run a CSV from an LLM console
 
-The current MCP tool accepts raw **JSON or XML**, not CSV directly. The LLM can still start from CSV: ask it to read the file, interpret the header/row labels, convert the matrix to the documented JSON schema and call the MCP tool. This conversion step should preserve every numeric value.
+Use the [matrix layout](Data-input-and-preprocessing#matrix-layout) with Agent A across the top and Agent B down the left. The CSV importer reads scientific notation and preserves each axis unit independently. For example, the columns can use nM and the rows µg/mL. If one axis mixes units, first convert all doses on that axis to a single unit. A completely unlabelled unit stays blank. Always check the input scale, since the default data type is `viability`.
 
-Example prompt:
-
-```text
-Read /absolute/path/to/my_checkerboard.csv.
-
-The first column contains Agent B concentrations and the remaining column
-headers contain Agent A concentrations. The values are normalized inhibition
-fractions. Agent A is ampicillin and Agent B is gentamicin.
-
-Convert the CSV to a CheckerboardR JSON payload without changing or rounding
-any values. Run the checkerboardr calculate_synergy_mcp tool using Bliss,
-the 2D heatmap, Nature theme and synergism orientation. Save the plot to
-/absolute/path/to/results/ampicillin-gentamicin-bliss.png.
-
-Report minimum FICI, its interpretation, maximum and minimum Bliss score,
-and the output image path. Show me the generated image.
+```json
+{
+  "name": "calculate_synergy_from_csv",
+  "arguments": {
+    "input_path": "/absolute/path/to/my_checkerboard.csv",
+    "output_path": "/absolute/path/to/results/bliss.png",
+    "data_type": "inhibition",
+    "synergy_model": "Bliss",
+    "plot_engine": "2d_ggplot",
+    "fici_endpoint": 0.9
+  }
+}
 ```
 
-To request another plot, state the desired engine explicitly:
+Example request for a client with access to the file
 
 ```text
-Run the same CSV again using Loewe and plot_engine 3d_base. Save it as
-/absolute/path/to/results/ampicillin-gentamicin-loewe-3d.png.
+Use calculate_synergy_from_csv on /absolute/path/to/my_checkerboard.csv.
+Values are fractional inhibition. Preserve the dose labels. Plot the Bliss
+score as a heatmap and save it to /absolute/path/to/results/bliss.png.
+Report the grid mean and minimum FICI at 90% inhibition.
 ```
 
-or:
+## Structured JSON example
 
-```text
-Run the same CSV with plot_engine 1d_curves so I can inspect the two
-single-agent dose-response fits before interpreting synergy.
-```
-
-## JSON payload produced by the LLM
-
-For the example CSV in the data guide, the converted payload is:
+The following payload uses the same measurements as the data guide.
 
 ```json
 {
@@ -133,9 +125,10 @@ From the repository root:
 
 ```bash
 python3 tests/mcp_integration_test.py
+python3 tests/mcp_units_test.py
 ```
 
-The integration test covers initialization, tool discovery, JSON and XML runs, FICI reporting, PNG signatures, invalid formats, invalid paths and unknown tools.
+The tests cover both tools, PNG output, FICI reporting, validation, scientific notation and dose units in all 396 catalogue matrices.
 
 ## Troubleshooting
 
@@ -145,5 +138,5 @@ The integration test covers initialization, tool discovery, JSON and XML runs, F
 - **Matrix dimensions error:** the row count must equal `concentrations_b`; every row length must equal `concentrations_a`.
 - **No FICI:** both single agents must reach the configured endpoint within the tested range.
 - **Output path error:** use an absolute path ending in `.png` and ensure its parent is writable.
-- **CSV values appear transposed:** columns are Agent A and rows are Agent B; verify this before the LLM converts the file.
+- **CSV values appear transposed:** columns are Agent A and rows are Agent B; check the header and first column before running the file tool.
 

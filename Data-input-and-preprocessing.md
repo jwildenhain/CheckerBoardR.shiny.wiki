@@ -13,16 +13,20 @@ CheckerboardR expects a rectangular dose matrix:
 Example CSV:
 
 ```csv
-Agent_B,0,1,2,4
+conc,0,1,2,4
 0,0.00,0.20,0.60,0.95
 2,0.10,0.90,0.65,0.92
 4,0.50,0.90,0.94,0.97
 8,0.95,0.96,0.98,0.99
 ```
 
-The values above are normalized inhibition fractions. For percentages, use `0` to `100`; for fractions, use `0` to `1`.
+The example uses normalized inhibition fractions. For manual inhibition imports, the app divides values by 100 if the matrix maximum exceeds 1.5. If every value in your percentage grid is at most 1.5%, convert it to fractions before importing. Published examples carry their own response scale.
 
 ## Data sources
+
+### Published examples
+
+Choose **Open in CheckerBoardR** on a [catalogue record](https://checkerboardr.chemgrid.org/catalogue/index.html). **Edit measurements** opens the session copy. Apply edits before downloading the current CSV. **Restore published values** discards session edits.
 
 ### Sample data
 
@@ -34,7 +38,11 @@ Upload CSV, TAB, TSV or text matrices. Select whether the first row contains con
 
 ### Paste data
 
-Paste a delimited matrix, JSON payload or XML payload. JSON and XML can also set agent names, concentration vectors, data representation and visualization defaults.
+In **Paste Data**, choose comma, tab or semicolon to match your grid. With row doses, label the top-left cell `conc` or leave it blank. Keep the leading separator if it is blank. Verify that the row doses appear as labels in the preview.
+
+Scientific notation is supported. For example, `1e-5uM` means 0.00001 µM and `1e3nM` means 1000 nM. Use consistent units within each axis. The [MCP CSV importer](MCP-setup-and-LLM-workflow) preserves the two units independently.
+
+You can also paste JSON or XML to supply agent names, concentration vectors, data representation and visualization defaults.
 
 ## Preprocessing settings
 
