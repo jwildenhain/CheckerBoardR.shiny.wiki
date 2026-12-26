@@ -7,7 +7,7 @@ The local Python server `checkerboardr_mcp_server.py` exposes two tools. Both ru
 | CSV, TSV or TAB file | `calculate_synergy_from_csv` | `input_path`, `output_path` |
 | Structured JSON or XML | `calculate_synergy_mcp` | `data_format`, `data_content`, `output_path` |
 
-Use absolute paths on the machine running the server. The server processes the matrix locally.
+Use absolute paths on the machine running the server. The server processes the matrix locally. Keep `mcp_usage.py` beside the server script even when analytics is disabled. See [MCP usage and privacy](MCP-usage-and-privacy) for production coverage and opt-out settings.
 
 ## Requirements
 

@@ -8,6 +8,14 @@ Wildenhain J et al. [Systematic chemical-genetic and chemical-chemical interacti
 
 Select **Copy citation** on the About tab or below the methods paragraph. If you use a published checkerboard, also cite the source study linked from its catalogue entry.
 
+## December 26, 2026 · MCP usage reporting
+
+Production now counts successful and failed calls to both MCP tools. The Monday report separates generated MCP files from website export clicks. [Read the event definitions and coverage limits](MCP-usage-and-privacy).
+
+### Does a local analysis send my data to Google Analytics?
+
+A standard checkout has no analytics destination. The production relay sends usage categories, processing time and a pseudonymous client ID. It excludes measurements, names, results, paths and error text. Opening an offline report sends no usage events. [Learn how to opt out](MCP-usage-and-privacy#what-leaves-the-installation).
+
 ## December 25, 2026 · Version 2.2.0
 
 - **Compare models** highlights conflicting Bliss, Loewe and HSA scores. [Follow the worked example](Comparison-and-reports) to export multi-panel SVG/PDF figures.
